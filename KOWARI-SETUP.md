@@ -27,3 +27,17 @@ They do NOT prove the live services work. Before the study, do the four acceptan
 
 ## Security
 The old code contained a committed private key (`better-auth-config.ts`, `convex/jwtKey.ts`). Both files are deleted here, but the key is still in your git history. Treat it as leaked: do not reuse it, and remove it from history (git filter-repo) or create a fresh repository.
+
+## Host with Docker
+The Docker image runs only the Next.js website. The backend (database, ideas, literature, usage records) stays on Convex, so deploy that first.
+
+1. `npx convex deploy` (production deployment). In the Convex dashboard for it, set the environment variables listed above, with `SITE_URL` = your public site address (for example `https://kowari.yourdomain.com`).
+2. Create `.env` next to `docker-compose.yml`:
+   ```
+   NEXT_PUBLIC_CONVEX_URL=https://<your-deployment>.convex.cloud
+   NEXT_PUBLIC_CONVEX_SITE_URL=https://<your-deployment>.convex.site
+   ```
+3. `docker compose up -d --build` -> the site is on port 3000.
+4. Put HTTPS in front of it (Caddy, nginx or your host's load balancer). Sign-in will not work reliably over plain http on a public address.
+
+The two NEXT_PUBLIC values are baked in at build time, so rebuild after changing them. Never put API keys in this `.env`; they belong in Convex.
