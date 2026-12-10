@@ -1,0 +1,29 @@
+# Kowari setup and what changed
+
+## Run it
+1. `npm install --legacy-peer-deps`
+2. `npx convex dev` (creates the deployment and regenerates `convex/_generated`)
+3. Set these in the Convex dashboard (Settings, Environment Variables):
+   - `SITE_URL` – the app address, e.g. `http://localhost:3000`
+   - `OPENROUTER_API_KEY` – required for ideas and gaps
+   - `OPENROUTER_MODEL` – optional (default is a free DeepSeek model; free models change, so check it still exists)
+   - `CONTACT_EMAIL` – your email, sent to OpenAlex and Crossref (they give faster service to polite users)
+   - `SEMANTIC_API_KEY` – optional, avoids Semantic Scholar rate limits
+   - `RESEARCHER_EMAILS` – comma-separated emails allowed to export usage records
+   - `TAVILY_API_KEY` – only for the older project-document features
+   - Better Auth: run `npx convex env set BETTER_AUTH_SECRET $(openssl rand -hex 32)`
+4. Put `NEXT_PUBLIC_CONVEX_URL` and `NEXT_PUBLIC_CONVEX_SITE_URL` in `.env.local`.
+5. `npm run dev`
+
+## What each study function uses
+- (a) Idea support: `/generate` -> `api.ideas.generate`
+- (b) Gap finding: same call; for a well-studied field the answer is rejected unless it names gaps and every idea addresses one
+- (c) Literature: `/literature` -> `api.literature.search`; only papers whose DOI Crossref confirms are shown
+- (d) Records of use: `components/session-support.tsx` + `convex/usage.ts`; students see theirs at `/usage`; researchers export with `api.usage.exportAll`
+
+## Tests
+`npm test` (literature, ideas and usage logic, all with fake network/clock).
+They do NOT prove the live services work. Before the study, do the four acceptance checks by hand with the real services.
+
+## Security
+The old code contained a committed private key (`better-auth-config.ts`, `convex/jwtKey.ts`). Both files are deleted here, but the key is still in your git history. Treat it as leaked: do not reuse it, and remove it from history (git filter-repo) or create a fresh repository.
