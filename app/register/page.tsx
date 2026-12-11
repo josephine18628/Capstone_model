@@ -57,14 +57,14 @@ export default function RegisterPage() {
             router.push('/onboarding')
           },
           onError: (ctx) => {
-            setError(ctx.error.message)
+            setError(ctx.error.message || ctx.error.statusText || `Request failed (status ${ctx.response?.status ?? "no response"}). Check the site address settings on Convex.`)
             setIsLoading(false)
           }
         }
       });
     } catch (err: any) {
       console.error(err);
-      setError('Registration failed')
+      console.error(err); setError('Could not reach the sign-up service. Please try again.')
       setIsLoading(false)
     }
   }
