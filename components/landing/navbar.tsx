@@ -55,12 +55,10 @@ export function Navbar() {
                             Sign In
                         </Link>
                         <a
-                            href="https://tally.so/r/ODl9EY"
-                            target="_blank"
-                            rel="noopener noreferrer"
+                            href="/register"
                             className="group relative px-5 py-2.5 rounded-full bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition-all duration-300 shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:shadow-[0_0_30px_rgba(255,255,255,0.5)] flex items-center gap-2"
                         >
-                            Join the Waitlist
+                            Get started
                             <ArrowRight className="w-4 h-4 text-black group-hover:translate-x-1 transition-transform" />
                         </a>
                     </div>

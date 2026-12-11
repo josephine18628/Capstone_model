@@ -19,12 +19,10 @@ export function CallToAction() {
 
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                     <a
-                        href="https://tally.so/r/ODl9EY"
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href="/register"
                         className="h-14 px-8 rounded-full bg-white text-black font-bold text-lg flex items-center gap-2 hover:bg-zinc-200 transition-all hover:scale-105 active:scale-95 shadow-[0_0_40px_rgba(255,255,255,0.3)]"
                     >
-                        Join the Waitlist <ArrowRight className="w-5 h-5" />
+                        Get started <ArrowRight className="w-5 h-5" />
                     </a>
                 </div>
             </div>

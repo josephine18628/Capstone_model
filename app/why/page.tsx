@@ -34,12 +34,10 @@ export default function WhyPage() {
               </ul>
               <div className="flex items-center gap-4">
                 <a
-                  href="https://tally.so/r/ODl9EY"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="/register"
                   className="hidden md:inline-flex py-2.5 px-5 items-center justify-center text-sm font-medium rounded-full transition duration-200 bg-black text-white hover:bg-gray-900"
                 >
-                  Join Waitlist
+                  Get started
                 </a>
                 <button
                   className="md:hidden text-black hover:text-gray-600 transition-colors"
@@ -105,13 +103,11 @@ export default function WhyPage() {
               </ul>
               <div className="mt-8 pt-8 border-t border-gray-200 flex flex-col gap-4">
                 <a
-                  href="https://tally.so/r/ODl9EY"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="/register"
                   className="inline-flex py-3 px-6 items-center justify-center text-base font-medium rounded-full transition duration-200 bg-black text-white hover:bg-gray-900"
                   onClick={() => setMobileNavOpen(false)}
                 >
-                  Join Waitlist
+                  Get started
                 </a>
               </div>
             </div>
@@ -241,12 +237,10 @@ export default function WhyPage() {
             </p>
             <a
               className="inline-flex py-4 px-8 items-center justify-center text-lg font-medium rounded-full transition duration-200 shadow-lg"
-              href="https://tally.so/r/ODl9EY"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/register"
               style={{ backgroundColor: '#000000', color: '#ffffff', border: '2px solid #000000' }}
             >
-              Join the Waitlist
+              Get started
             </a>
           </div>
         </div>

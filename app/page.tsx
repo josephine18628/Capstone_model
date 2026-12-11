@@ -321,12 +321,10 @@ export default function Home() {
                 Explore
               </button>
               <a
-                href="https://tally.so/r/ODl9EY"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/register"
                 className="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 bg-white text-sm font-medium text-gray-900 hover:border-gray-300 transition-colors"
               >
-                Join the waitlist
+                Get started
                 <svg
                   className="w-4 h-4"
                   viewBox="0 0 24 24"
@@ -374,7 +372,7 @@ export default function Home() {
                   <li><a href="#features" onClick={() => setMobileNavOpen(false)} className="block py-3 text-lg font-medium">Features</a></li>
                   <li><a href="#workflow" onClick={() => setMobileNavOpen(false)} className="block py-3 text-lg font-medium">Workflow</a></li>
                   <li><button onClick={() => { setMobileNavOpen(false); handleExploreClick(); }} className="block w-full text-left py-3 text-lg font-medium">Explore</button></li>
-                  <li className="pt-4 border-t border-gray-100"><a href="https://tally.so/r/ODl9EY" target="_blank" rel="noopener noreferrer" className="block py-3 text-lg font-medium">Join the waitlist</a></li>
+                  <li className="pt-4 border-t border-gray-100"><a href="/register" className="block py-3 text-lg font-medium">Get started</a></li>
                 </ul>
               </nav>
             </div>
@@ -396,8 +394,8 @@ export default function Home() {
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
-              <a href="https://tally.so/r/ODl9EY" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 px-8 py-4 bg-black text-white font-semibold hover:bg-gray-800 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
-                Join the Waitlist
+              <a href="/register" className="group inline-flex items-center gap-2 px-8 py-4 bg-black text-white font-semibold hover:bg-gray-800 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                Get started
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </a>
             </div>
